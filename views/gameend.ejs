@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>Python格付けチェッカー</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1>ゲーム終了</h1>
+
+    <p>
+        遊んでくれてありがとう！
+        あなたの解答時間は<span style="color: red"><%= Math.floor((end - start) / 1000) %></span>秒でした。
+    </p>
+    <p>
+        各問題の結果は以下の通りでした。
+    </p>
+    <ul>
+        <% for (let i = 0; i < history.length; i++) { %>
+            <li>
+                問題<%= i + 1 %>:
+                <% if (problemInfo[`q${i + 1}`].correct == history[i]) { %>
+                    <span style="color: green">正解</span>
+                <% } else { %>
+                    <span style="color: red">不正解</span>
+                <% } %>
+            </li>
+        <% } %>
+    </ul>
+
+    <p>
+        表示名とコメントを決めて、ランキングに登録しよう！
+        表示名は20文字以下、コメントは100文字以下にしてください。（超過分は除去されます。）
+    </p>
+    <form method="POST" action="/register">
+        <div>
+            <label>
+                ランキング表示名を入力
+                <input name="name" type="text" />
+            </label>
+        </div>
+            <label>
+                コメントを入力
+                <textarea name="message"></textarea>
+            </label>
+        <div>
+            <button type="submit">ランキング登録</button>
+        </div>
+    </form>
+</body>
+</html>

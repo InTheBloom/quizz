@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>Python格付けチェッカー</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1>問題 <%= stage %></h1>
+
+    <% if (stage == 0) { %>
+        <p style="color: red">
+            この問題はサンプルです。
+            正解数に関係しません。
+            この問題の次からタイマーがスタートします。
+        </p>
+    <% } %>
+    <% if (0 < stage) { %>
+        <p>経過時間: <span id="timer"></span>秒</p>
+        <script>
+            const spn = document.getElementById("timer");
+            const begin = <%= start %>;
+            const f = () => {
+                spn.textContent = `${Math.floor((Date.now() - begin) / 1000)}`;
+            };
+            f();
+            window.setInterval(f, 1000);
+        </script>
+    <% } %>
+
+    <h2>プログラム</h2>
+
+    <% if (stage == 0) { %>
+        <p style="color: red">
+            以下のように、画像が表示されるので、そのプログラムを実行した際に標準出力に何が出力されるかを下記の選択肢から選択してください。
+        </p>
+    <% } %>
+
+    <img src="img/q<%= stage %>.png" />
+
+    <h2>選択肢</h2>
+
+    <% if (stage == 0) { %>
+        <p style="color: red">
+            選択肢は改行や大文字小文字も注意してください。
+        </p>
+    <% } %>
+
+    <% for (let i = 0; i < 4; i++) { %>
+        <div style="background: rgb(226, 226, 226)">
+            <pre><%= choices[i] %></pre>
+            <form method="POST" action="/answer">
+                <button type="submit" name="choice" value="<%= i %>">選択肢<%= i + 1 %></button>
+            </form>
+        </div>
+    <% } %>
+</body>
+</html>

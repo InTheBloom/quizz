@@ -1,0 +1,263 @@
+{
+    "problemcount": 25,
+    "q0": {
+        "choices": [
+            "hi! i'm inthebloom!\nthanks for starting the game, enjoy:)",
+            "Hi! I'm InTheBloom!\nThanks for starting the game, enjoy:)",
+            "Hi! I'm InTheBloom!Thanks for starting the game, enjoy:)",
+            "Hi! I'm InTheBloom!"
+        ],
+        "correct": 1,
+        "explanation": "printは末尾が改行されることに注意しましょう。"
+    },
+    "q1": {
+        "choices": [
+            "Hello Python",
+            "Hello",
+            "Python\nHello",
+            "Hello\nPython"
+        ],
+        "correct": 3,
+        "explanation": "printは1回ごとに改行されます。そのため Hello と Python は別々の行に表示されます。"
+    },
+    "q2": {
+        "choices": [
+            "14",
+            "24",
+            "20",
+            "11"
+        ],
+        "correct": 3,
+        "explanation": "かけ算はたし算より先に計算されます。y * 2 が先に計算され、4 * 2 = 8、3 + 8 = 11 です。"
+    },
+    "q3": {
+        "choices": [
+            "7",
+            "14",
+            "20",
+            "26"
+        ],
+        "correct": 1,
+        "explanation": "a - b で c は 7 になります。そのあと c * 2 が計算されるので 14 が表示されます。"
+    },
+    "q4": {
+        "choices": [
+            "3",
+            "4",
+            "3.5",
+            "3.0"
+        ],
+        "correct": 2,
+        "explanation": "Pythonの / は小数の割り算です。7 / 2 は 3.5 になります。"
+    },
+    "q5": {
+        "choices": [
+            "21",
+            "13",
+            "26",
+            "8"
+        ],
+        "correct": 0,
+        "explanation": "c = 11、a = 13、b = 26 となります。最後に b - 5 を表示するので 21 です。"
+    },
+    "q6": {
+        "choices": [
+            "big\nsmall",
+            "small",
+            "big",
+            "何も表示されない"
+        ],
+        "correct": 2,
+        "explanation": "x は 5 なので x > 3 は真です。そのため if の中の print(\"big\") が実行されます。"
+    },
+    "q7": {
+        "choices": [
+            "4",
+            "odd",
+            "even",
+            "何も表示されない"
+        ],
+        "correct": 2,
+        "explanation": "4 % 2 は 0 なので、x % 2 == 0 は真です。そのため even が表示されます。"
+    },
+    "q8": {
+        "choices": [
+            "A\n8",
+            "B",
+            "A",
+            "B\n8"
+        ],
+        "correct": 3,
+        "explanation": "x + y は 8 なので、10 より大きくありません。そのため B が表示され、そのあと x + y の 8 が表示されます。"
+    },
+    "q9": {
+        "choices": [
+            "small",
+            "middle",
+            "large",
+            "small\nmiddle"
+        ],
+        "correct": 1,
+        "explanation": "x < 5 は偽ですが、x < 10 は真です。そのため middle が表示されます。"
+    },
+    "q10": {
+        "choices": [
+            "10",
+            "20",
+            "11",
+            "何も表示されない"
+        ],
+        "correct": 2,
+        "explanation": "x == y は真なので、if の中で x が 1 増えます。そのため 11 が表示されます。"
+    },
+    "q11": {
+        "choices": [
+            "1\n2\n3",
+            "0\n1\n2",
+            "0\n1\n2\n3",
+            "3"
+        ],
+        "correct": 1,
+        "explanation": "range(3) は 0, 1, 2 を順番に作ります。3 は含まれません。"
+    },
+    "q12": {
+        "choices": [
+            "6",
+            "5",
+            "4",
+            "10"
+        ],
+        "correct": 0,
+        "explanation": "range(4) は 0, 1, 2, 3 です。これらを足すと 6 になります。"
+    },
+    "q13": {
+        "choices": [
+            "2",
+            "4",
+            "8",
+            "6"
+        ],
+        "correct": 2,
+        "explanation": "x は 1 から始まり、ループのたびに2倍されます。1 → 2 → 4 → 8 となります。"
+    },
+    "q14": {
+        "choices": [
+            "2\n4\n6",
+            "4\n6\n8",
+            "4\n6\n8\n10",
+            "2\n3\n4"
+        ],
+        "correct": 1,
+        "explanation": "range(2, 5) は 2, 3, 4 です。それぞれを2倍するので 4, 6, 8 が表示されます。"
+    },
+    "q15": {
+        "choices": [
+            "4",
+            "10",
+            "6",
+            "0"
+        ],
+        "correct": 2,
+        "explanation": "range(5) は 0, 1, 2, 3, 4 です。このうち偶数の 0, 2, 4 だけが足されるので合計は 6 です。"
+    },
+    "q16": {
+        "choices": [
+            "y\nt",
+            "P\ny",
+            "P\nP",
+            "Python"
+        ],
+        "correct": 1,
+        "explanation": "文字列の添字は0から始まります。s[0] は P、s[1] は y です。"
+    },
+    "q17": {
+        "choices": [
+            "abc + de\nde * 2",
+            "abcde\nde",
+            "abcabc\ndede",
+            "abcde\ndede"
+        ],
+        "correct": 3,
+        "explanation": "文字列同士の + は連結です。また、文字列 * 2 は同じ文字列を2回繰り返します。"
+    },
+    "q18": {
+        "choices": [
+            "1\n3",
+            "1\n2",
+            "0\n2",
+            "[1, 2, 3]"
+        ],
+        "correct": 0,
+        "explanation": "リストの添字は0から始まります。a[0] は 1、a[2] は 3 です。"
+    },
+    "q19": {
+        "choices": [
+            "[1, 2, 3]",
+            "[10, 2, 3]",
+            "[1, 10, 3]",
+            "エラー"
+        ],
+        "correct": 2,
+        "explanation": "a[1] はリストの2番目の要素です。そこに 10 を代入するので [1, 10, 3] になります。"
+    },
+    "q20": {
+        "choices": [
+            "[1, 2, 3]",
+            "[1, 2]",
+            "[3, 1, 2]",
+            "エラー"
+        ],
+        "correct": 0,
+        "explanation": "append はリストの末尾に要素を追加します。そのため [1, 2, 3] が表示されます。"
+    },
+    "q21": {
+        "choices": [
+            "4",
+            "3",
+            "1",
+            "エラー"
+        ],
+        "correct": 0,
+        "explanation": "f(3) を呼び出すと、関数の中で x + 1 が返されます。そのため 4 が表示されます。"
+    },
+    "q22": {
+        "choices": [
+            "8",
+            "8\n4",
+            "4",
+            "4\n8"
+        ],
+        "correct": 3,
+        "explanation": "関数 f の中でまず x が表示されるので 4 が出ます。その後 x * 2 が返され、y は 8 になるので 8 が表示されます。"
+    },
+    "q23": {
+        "choices": [
+            "3\n3",
+            "10\n10",
+            "10\n3",
+            "3\n10"
+        ],
+        "correct": 3,
+        "explanation": "関数の中の x = 3 は関数内だけの変数です。f() の中では 3 が表示され、外側の x は 10 のままなので最後に 10 が表示されます。"
+    },
+    "q24": {
+        "choices": [
+            "[1, 2]",
+            "エラー",
+            "[3]",
+            "[1, 2, 3]"
+        ],
+        "correct": 3,
+        "explanation": "b = a はリストをコピーするのではなく、同じリストを指します。そのため b.append(3) によって a も [1, 2, 3] に見えます。"
+    },
+    "q25": {
+        "choices": [
+            "[1, 2, 3]",
+            "エラー",
+            "[1, 100, 3]",
+            "[100, 2, 3]"
+        ],
+        "correct": 3,
+        "explanation": "関数にリストを渡すと、関数内でも同じリストを操作できます。a[0] = 100 によって x の中身も [100, 2, 3] になります。"
+    }
+}

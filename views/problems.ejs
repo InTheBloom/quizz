@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>Python格付けチェッカー</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1>問題の見直し</h1>
+
+    <a href="/">ホームに戻る</a>
+
+    <% for (let stage = 0; stage <= problemInfo.problemcount; stage++) { %>
+        <div style="background: <%= stage % 2 == 0 ? "#FFCCCC" : "#FFCCFF" %>">
+            <h2>問題 <%= stage %></h2>
+
+            <h2>プログラム</h2>
+
+            <img src="img/q<%= stage %>.png" />
+
+            <h2>コメント</h2>
+
+            <p><%= problemInfo[`q${stage}`].explanation %></p>
+
+            <h2>選択肢</h2>
+
+            <% for (let i = 0; i < 4; i++) { %>
+                <div style="background: rgb(226, 226, 226)">
+                    <pre><%= problemInfo[`q${stage}`].choices[i] %></pre>
+                    <p>
+                        <% if (problemInfo[`q${stage}`].correct == i) { %>
+                            ✅
+                        <% } else { %>
+                            ❌
+                        <% } %>
+                        選択肢<%= i + 1 %>
+                    </p>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+</body>
+
+</html>

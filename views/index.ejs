@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>Python格付けチェッカー</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1>Python格付けチェッカー</h1>
+
+    <p>
+        Python格付けチェッカーは、InTheBloomオリジナルPythonクイズが遊べるwebサイトです。
+    </p>
+
+    <p>
+        スタートを押すと、Pythonのプログラムのソースコード画像が表示されます。
+        表示されたプログラムを仮に<code>a.py</code>としたとき、<code>python3 a.py</code>を実行した際に標準出力に何が出力されるかを4択の中から選ぶクイズを25問解きます。
+    </p>
+
+    <p>
+        問題の正解数と解答にかかった合計時間で競います。
+        具体的には、正解数x、合計時間t秒のとき、スコア300x - tを得ることができます。この計算式に基づいたスコアで順位が決まります。
+        あなたの脳内Pythonがどれだけ正しいか試してみましょう！
+    </p>
+
+    <ul>
+        <li>実際にpython3を実行することで正答が得られますが、出来るだけ自力でやってみましょう。</li>
+        <li>ランキング登録は1人1回しかできないようになっています。（...制限を上手く回避する方法もあります。CTFやったことある人はチャレンジしてみてね。）</li>
+    </ul>
+
+    <% if (lv == 0) { %>
+        <form method="POST" action="/start">
+            <button type="submit">ゲームスタート</button>
+        </form>
+    <% } %>
+    <% if (lv == 2) { %>
+        <a href="/problems">問題を見直す</a>
+    <% } %>
+
+    <h2>順位表</h2>
+
+    <% if (rankingData.length === 0) { %>
+    <p>まだランキング登録はありません。</p>
+    <% } else { %>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>順位</th>
+                <th>名前</th>
+                <th>正解数</th>
+                <th>時間</th>
+                <th>スコア</th>
+                <th>結果</th>
+                <th>ひとこと</th>
+                <th>登録日時</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% rankingData.forEach((row, i) => { %>
+            <tr>
+                <td><%= i + 1 %></td>
+                <td><%= row.name %></td>
+                <td><%= row.correct %></td>
+                <td><%= Math.floor(row.time / 60) %>分<%= row.time % 60 %>秒</td>
+                <td><%= row.score %></td>
+                <td>
+                    <% row.answer.split("-").forEach((choice, j) => { %>
+                    <% const q = problemInfo[`q${j + 1}`]; %>
+                    <% if (Number(choice) === q.correct) { %>
+                    <span style="color: green">O</span>
+                    <% } else { %>
+                    <span style="color: red">X</span>
+                    <% } %>
+                    <% }) %>
+                </td>
+                <td><%= row.message || "" %></td>
+                <td><%= row.created_at %></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <% } %>
+</body>
+</html>
