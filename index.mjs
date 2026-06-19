@@ -111,6 +111,11 @@ app.post("/answer", (req, res) => {
         return res.status(401).send("You are not in game.");
     }
 
+    // ゲームが終了していたら解答できなくする
+    if (req.session.state.end != null) {
+        return res.status(401).send("Game already finished.");
+    }
+
     // 0 ~ 3で解答、不正なリクエストははじく
     const num = parseInt(req.body.choice);
     if (isNaN(num) || (num != 0 && num != 1 && num != 2 && num != 3)) {
@@ -156,16 +161,16 @@ app.post("/register", (req, res) => {
         name = "名無しのよっしん";
     }
     if (20 < name.length) {
-        name = name.slice(20);
+        name = name.slice(0, 20);
     }
     if (100 < message.length) {
-        message = message.slice(100);
+        message = message.slice(0, 100);
     }
 
     const answer = req.session.state.history.join("-");
     const time = Math.floor((req.session.state.end - req.session.state.start) / 1000);
     let correct = 0;
-    for (let i = 0; i < req.session.state.history.length; i++) {
+    for (let i = 0; i < problemInfo.problemcount; i++) {
         if (req.session.state.history[i] == problemInfo[`q${i + 1}`].correct) {
             correct++;
         }

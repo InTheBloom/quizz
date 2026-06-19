@@ -17,7 +17,7 @@
         各問題の結果は以下の通りでした。
     </p>
     <ul>
-        <% for (let i = 0; i < history.length; i++) { %>
+        <% for (let i = 0; i < problemInfo.problemcount; i++) { %>
             <li>
                 問題<%= i + 1 %>:
                 <% if (problemInfo[`q${i + 1}`].correct == history[i]) { %>
